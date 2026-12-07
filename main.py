@@ -31,6 +31,12 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    # Read back and verify the sealed-scorer gate before exiting.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY, "entry.txt differs from ENTRY"
+    assert 1 <= len(written) <= 200, "entry length outside 1-200 gate"
+    assert "\n" not in written, "entry must be a single line"
 
 
 if __name__ == "__main__":
